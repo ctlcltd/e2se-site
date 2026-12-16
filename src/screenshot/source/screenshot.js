@@ -8,22 +8,22 @@
  */
 
 var screenshots = {
-  'lm': 'macx light',
-  'dm': 'macx dark',
-  'lw': 'win light',
-  'dw': 'win dark',
-  'lf': 'fusion light',
-  'df': 'fusion dark'
+  'lw': 'light',
+  'dw': 'dark',
+  'lf': 'lf',
+  'df': 'df',
+  'lm': 'lm',
+  'dm': 'dm',
 };
 
-var svg = document.rootElement;
+var svg = document.documentElement;
 var obj = null;
 
 
 function style(e) {
   const id = e.target.getAttribute('id');
-  const name = id.length ? id.replace('selector_', '') : 'lm';
-  const sys = id.length ? id[id.length - 1] : 'm';
+  const name = id.length ? id.replace('selector_', '') : 'lw';
+  const sys = id.length ? id[id.length - 1] : 'w';
 
   (obj !== null) && flatten_revert();
 
@@ -192,8 +192,4 @@ function screenshot_controller() {
 
 screenshot_selector();
 screenshot_controller();
-
-window.onload = function() {
-  document.getElementById('noscript').remove();
-}
 

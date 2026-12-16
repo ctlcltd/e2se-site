@@ -72,78 +72,6 @@
       <path d="M5.601 32l18.857 18.856 33.941-33.941-3.772-3.771-30.169 30.17-15.085-15.085-3.772 3.771z" />
     </symbol>
 
-    <linearGradient id="btn-bg-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#e2e2e2" />
-      <stop offset="0.7" style="stop-color:#f7f7f7" />
-    </linearGradient>
-    <linearGradient id="btn-stroke-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#000;stop-opacity:0.15" />
-      <stop offset="1" style="stop-color:#000;stop-opacity:0.19" />
-    </linearGradient>
-    <linearGradient id="btn-bg-d-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#5b6564" />
-      <stop offset="0.6" style="stop-color:#626c6c" />
-    </linearGradient>
-    <linearGradient id="btn-stroke-d-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#fff;stop-opacity:0.19" />
-      <stop offset="1" style="stop-color:#000;stop-opacity:0.34" />
-    </linearGradient>
-    <linearGradient id="btn-bg-a-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0.4" style="stop-color:#0095ff" />
-      <stop offset="1" style="stop-color:#0d7bff" />
-    </linearGradient>
-    <linearGradient id="btn-bg-a-d-m" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0.4" style="stop-color:#007df4" />
-      <stop offset="1" style="stop-color:#0073e4" />
-    </linearGradient>
-
-    <linearGradient id="btn-bg-f" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#fdfdfd" />
-      <stop offset="1" style="stop-color:#eee" />
-    </linearGradient>
-    <linearGradient id="btn-bg-v-f" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" style="stop-color:#fdfdfd" />
-      <stop offset="1" style="stop-color:#eee" />
-    </linearGradient>
-    <linearGradient id="btn-bg-d-f" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#3d3c3b" />
-      <stop offset="1" style="stop-color:#333332" />
-    </linearGradient>
-    <linearGradient id="btn-bg-v-d-f" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" style="stop-color:#3d3c3b" />
-      <stop offset="1" style="stop-color:#333332" />
-    </linearGradient>
-    <linearGradient id="btn-stroke-d-f" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:#545452" />
-      <stop offset="1" style="stop-color:#4b4b4a" />
-    </linearGradient>
-
-    <filter id="btn-shadow-m" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-opacity="0.06" />
-      <feDropShadow dx="0" dy="0" stdDeviation="0.8" flood-opacity="0.2" />
-    </filter>
-    <filter id="btn-shadow-d-m" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-opacity="0.25" />
-      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-opacity="0.3" />
-    </filter>
-
-    <filter id="btn-shadow-d-f" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="0" stdDeviation="0.75" />
-      <feDropShadow dx="0" dy="0" stdDeviation="0.5" />
-      <feDropShadow dx="0" dy="0" stdDeviation="1" />
-    </filter>
-
-    <filter id="tb-close-b-f" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-opacity="0.15" />
-    </filter>
-    <filter id="tb-close-g-f" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="0" />
-    </filter>
-
-    <filter id="modal-shadow-m" color-interpolation-filters="sRGB">
-      <feDropShadow dx="-2" dy="19" stdDeviation="8" flood-opacity="0.1" />
-      <feDropShadow dx="0" dy="10" stdDeviation="23" flood-opacity="0.3" />
-    </filter>
     <filter id="modal-shadow-w" color-interpolation-filters="sRGB">
       <feDropShadow dx="0" dy="0" stdDeviation="4" flood-opacity="0.2" />
       <feDropShadow dx="0" dy="6" stdDeviation="16" flood-opacity="0.25" />
@@ -158,20 +86,12 @@
     <rect id="wallpaper" x="0" y="0" width="1880" height="1300" style="fill:#b4d0cd" />
   </g>
 
-  <g id="window" class="m" style="font-family:'Helvetica Neue',sans-serif-light,Helvetica,sans-serif">
+  <g id="window" class="w" style="font-family:system-ui,sans-serif">
     <rect class="w-bg" x="81" y="81" width="1718" height="1140" rx="15" style="fill:#e7e8e8;stroke:#191919;stroke-width:1px" />
     <g class="titlebar">
       <rect class="t-bg" x="82" y="82" width="1716" height="57" rx="15" style="fill:#f8f9f9;stroke:#fff;stroke-width:1px;clip-path:inset(0 0 15px)" />
       <rect class="t-stroke" x="81" y="124" width="1718" height="1" style="fill:none;stroke:#cdcece;stroke-width:1.5px" />
-      <text class="t-txt" x="82" y="82" dx="857" dy="28" text-anchor="middle" style="font-family:'Helvetica Neue',Helvetica,sans-serif;font-weight:bold;font-size:20px;fill:#494949;">e2 SAT Editor</text>
-      <g class="t-ico-w" style="display:none">
-        <image x="94" y="91.5" width="24" height="24" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAABg1BMVEUAAAD/w4b//wD//wD//wD+/gD/mOn//wD//wD/lfD/m+P/rLz//wDHxU//xIX1x3XJx0z//wD//wD/oNf//wD//wD/rrb/sLL//wD//wD/vJf/vpL//wDlxmn//wDU0j3/wYv/xIbW1Tn/won//wD/j/8NDQ3//wCYlJQXFhTorKi8uWEUFBLd3QNzcg0QDw8WFQ8A/wD39wEgICANEQ0GggYFpAUEuQQZGRkyMjImJiYJWQkHdQcGlwYDwAMC3QIC2AI6Ojo4ODgoKCgUFBQKQwoKPQoJXwkHeQcGkgYGigYB8gEB6QEiMiIdHR0NUA0JbgkGjwYFqQUFnwUEsgQErwTm5gIC0wIB7gE9PT0ZNhkURRQeHg4yDw4qKg1oZwwMJgwMFgwLNAsIZQgGhwYEtgQC4gIA+wD/AAD3AAD/kPwVPxUbGhReFg49PQ17egx6bQwMGwwZDAx9fQuJcwsKTQplCAisrAaPBga9vQW+BASsBAQDzgMDygPp6QIC3gLw8AFUjKRGAAAAJXRSTlMANxMOIv3949L++9+PPyMbGxcI9+3r19ChmINuRj44NSwmFw0F+gRfewAAAblJREFUOMvN0OdT4kAYx/Goh3DqeafXu42fYotrSFESgkov0hF777338qcbHcDEScLoK79vdmf2M888s9RbqL5Cp4/PVUVtjV23mm/Navfrvd2w6t+qeYozkfUlWGs37XsJVpvDz0XXZDdvo7UA/3aWqfhJHzrK9Oml8H9XmVoK8F17mapeA3M9BuU08GbWYVjvnQrOdpt0qIJTQJhPzQELGT4IpeNl3gXAn+ETmHmC/TTYrHy1SdOTHpkTgTgry6IAH+u5TQp9augnLmCYGRwARDJHe5YB5c6PAaNDGugjgSIMkokRmX+Ebg/AaOG8m+WkmNcRS3Ms76SXwhwXZ5CQ0lxgUAMRdEdWJukFNhrJCoA3kc9LAfiXopG07o6pFUAYF5iBEYCLmuyYjSov417hAabyejvuX4shNuZd5MIhl4KYiWQyKEGUwqH4sx3nx0jEB7hWiRtKLCEhAIurJAMtBJx4yOmE+lQOFay09MGgg8uL6SlLG1XIOmMET9bWznZsVLEfp1sO/abX17fP60qw4UvPbq9+e0c5axVV6s/XdsOs/yhVDT9tFj1lsdUp87Q1VurUSL2B7gG6Wrw2dxreywAAAABJRU5ErkJggg==" />
-      </g>
-      <g class="t-ctrs-m">
-        <ellipse cx="103" cy="103" rx="8.8" style="fill:#ff5f5a;stroke:#000;stroke-opacity:0.1" />
-        <ellipse cx="133" cy="103" rx="8.8" style="fill:#febc2e;stroke:#000;stroke-opacity:0.1" />
-        <ellipse cx="164" cy="103" rx="8.8" style="fill:#28c840;stroke:#000;stroke-opacity:0.1" />
-      </g>
+      <text class="t-txt" x="82" y="82" dx="857" dy="28" text-anchor="middle" style="font-weight:bold;font-size:20px;fill:#494949;">e2 SAT Editor</text>
       <g class="t-ctrs-w" style="display:none">
         <rect x="1619" y="104" width="14.5" height="0.6" style="fill:none;stroke:#000;stroke-width:1.1px" />
         <g transform="matrix(1.02,0,0,1.02,1687,110)">
@@ -221,8 +141,8 @@
         <g id="tb-tabs">
           <rect id="tb-start" x="202" y="125" width="1" height="67" style="fill:#95c1f1" />
           <g class="tb-tab active">
-            <rect class="bg" x="203" y="124" width="157" height="69" style="fill:#9dcdff;stroke:#91bdef;stroke-width:1.5px;clip-path:inset(1px 0 1px)" />
-            <text x="203" y="124" dx="15" dy="41" style="font-size:20px;fill:#000">enigma_db</text>
+            <rect class="bg" x="203" y="124" width="157" height="69" style="fill:#0070cc;stroke:#0070cc;stroke-width:1.5px;clip-path:inset(1px 0 1px)" />
+            <text x="203" y="124" dx="15" dy="41" style="font-size:20px;fill:#fff">enigma_db</text>
             <g class="tb-close" transform="matrix(1,0,0,1,335,152)">
               <g class="o">
                 <rect rx="1" style="fill:none" />
@@ -339,10 +259,10 @@
                 <g class="arrow">
                   <g class="arrow-m">
                     <g class="arrow-up" transform="matrix(0.16,0,0,0.16,7.4,3.7)">
-                      <use href="#arrow-m" style="fill:#fff" />
+                      <use href="#arrow-m" style="fill:#000" />
                     </g>
                     <g class="arrow-down" transform="matrix(0.16,0,0,-0.16,7.4,22.7)">
-                      <use href="#arrow-m" style="fill:#fff" />
+                      <use href="#arrow-m" style="fill:#000" />
                     </g>
                   </g>
                   <g class="arrow-w" style="display:none">
@@ -533,7 +453,7 @@
             <g class="list-view">
               <rect class="bg" x="473" y="366" width="1325" height="687" style="fill:#fff" />
               <g class="items">
-                <rect class="focused" x="473" y="707" width="1325" height="49" style="fill:#0044e2" />
+                <rect class="focused" x="473" y="707" width="1325" height="49" style="fill:#0070cc" />
                 <text x="473" y="366" dy="31" style="font-size:19px;fill:#000"><tspan x="500">38</tspan> <tspan x="580">Giallo HD</tspan> <tspan x="990">4322</tspan> <tspan x="1114">1000</tspan> <tspan x="1235">HD</tspan> <tspan class="ellipsis" x="1400" style="font-size:15px">...</tspan> <tspan x="1433">TVN WBD</tspan> <tspan x="1701">DVB-S2</tspan></text>
                 <g class="ico" transform="matrix(0.38,0,0,0.38,884,378)">
                   <use href="#service-blacklist" style="fill:#545454" />
@@ -629,10 +549,10 @@
                 <g class="arrow">
                   <g class="arrow-m">
                     <g class="arrow-up" transform="matrix(0.16,0,0,0.16,7.4,3.7)">
-                      <use href="#arrow-m" style="fill:#fff" />
+                      <use href="#arrow-m" style="fill:#000" />
                     </g>
                     <g class="arrow-down" transform="matrix(0.16,0,0,-0.16,7.4,22.7)">
-                      <use href="#arrow-m" style="fill:#fff" />
+                      <use href="#arrow-m" style="fill:#000" />
                     </g>
                   </g>
                   <g class="arrow-w" style="display:none">
@@ -766,14 +686,8 @@
   </g>
 
   <!--<image id="screen" href="../../../test/screenshot-l.png" width="1880" height="1300" style="opacity:0.6" transform="matrix(1,0,0,1,0,42)" />-->
-  <!--<image id="screen" href="../../../test/screenshot-w.png" width="1880" height="1300" y="36" style="opacity:0.6" transform="matrix(1,0,0,1,2,15)" />-->
-  <!--<image id="screen" href="../../../test/screenshot-m.png" width="1880" height="1300" style="opacity:0.6" transform="matrix(1,0,0,1,157,0)" />-->
-  <!--<image id="screen-flip" href="../../../test/screenshot-m.png" width="1880" height="1300" style="opacity:0.6" transform="matrix(-1,0,0,1,1880,0)" />-->
+  <!--<image id="screen" href="../../../test/screenshot-w.png" width="1880" height="1300" style="opacity:0.6" transform="matrix(1,0,0,1,0,42)" />-->
 
   <script xmlns="http://www.w3.org/1999/xhtml" type="text/javascript" src="flatten.js"></script>
   <script xmlns="http://www.w3.org/1999/xhtml" type="text/javascript" src="screenshot.js"></script>
-  <g id="noscript">
-    <rect width="1880" height="1300" fill="#808080" />
-    <text x="80" y="120" font-family="sans-serif" font-size="42px" font-weight="bold">This composite image requires XHTML and JavaScript in order to display properly.</text>
-  </g>
 </svg>

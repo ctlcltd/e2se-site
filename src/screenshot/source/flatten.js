@@ -11,7 +11,7 @@ const excluded = [ 'block-size', 'd', 'inline-size', 'overflow-x', 'overflow-y',
 const attributes = [ 'x', 'y', 'cx', 'cy', 'dx', 'dy', 'width', 'height', 'rx', 'ry', 'transform', 'style' ];
 const ordered = [ 'display', 'x', 'y', 'width', 'height', 'rx', 'ry', 'font-family', 'font-weight', 'font-size', 'letter-spacing', 'word-spacing', 'fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'text-decoration', 'text-shadow', 'transform', 'clip-path', 'filter', 'opacity' ];
 
-var svg = document.rootElement;
+var svg = document.documentElement;
 var root = null;
 var rcs = null;
 
