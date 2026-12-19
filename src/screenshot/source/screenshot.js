@@ -8,12 +8,10 @@
  */
 
 var screenshots = {
-  'lw': 'light',
-  'dw': 'dark',
-  'lf': 'lf',
-  'df': 'df',
-  'lm': 'lm',
-  'dm': 'dm',
+  'l': 'light',
+  'd': 'dark',
+  'lf': 'fusion light',
+  'df': 'fusion darker'
 };
 
 var svg = document.documentElement;
@@ -21,15 +19,15 @@ var obj = null;
 
 
 function style(e) {
-  const id = e.target.getAttribute('id');
-  const name = id.length ? id.replace('selector_', '') : 'lw';
-  const sys = id.length ? id[id.length - 1] : 'w';
+  const s = e.target.getAttribute('id').replace('selector_', '');
+  const name = s[1] ? s : s[0];
+  const sys = s[1] ?? '';
 
   (obj !== null) && flatten_revert();
 
   if (name in screenshots) {
     for (const g of svg.querySelectorAll('#window, #tint-d, #addchannel, #editservice, #dnd')) {
-      g.setAttribute('class', sys + ' ' + name);
+      g.setAttribute('class', 'window ' + (sys ? sys + ' ' : '') + name);
     }
 
     if (svg.id === 'channelbook') {
@@ -136,7 +134,7 @@ function flatten_revert() {
 
 
 function screenshot_selector() {
-  var sizes = [95, 200, 320, 420, 525, 650];
+  var sizes = [100, 175, 290, 420];
   let i = 0;
 
   const g = document.createElementNS(svg.namespaceURI, 'g');

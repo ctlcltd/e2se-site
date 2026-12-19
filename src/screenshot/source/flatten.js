@@ -7,7 +7,12 @@
  * @license MIT License
  */
 
-const excluded = [ 'block-size', 'd', 'inline-size', 'overflow-x', 'overflow-y', 'perspective-origin', 'text-decoration-line', 'text-wrap', 'text-wrap-mode', 'transform-origin', 'zoom', '-webkit-text-decorations-in-effect' ];
+const FLATTEN_RENAME_DEFS = true;
+const FLATTEN_REMOVE_ID = true;
+const FLATTEN_REMOVE_HIDDEN_ELEMENTS = true;
+const FLATTEN_SOURCE = false;
+
+const excluded = [ 'block-size', 'column-rule-width', 'd', 'inline-size', 'overflow-x', 'overflow-y', 'perspective-origin', 'text-decoration-line', 'text-wrap', 'text-wrap-mode', 'transform-origin', 'zoom', '-webkit-text-decorations-in-effect' ];
 const attributes = [ 'x', 'y', 'cx', 'cy', 'dx', 'dy', 'width', 'height', 'rx', 'ry', 'transform', 'style' ];
 const ordered = [ 'display', 'x', 'y', 'width', 'height', 'rx', 'ry', 'font-family', 'font-weight', 'font-size', 'letter-spacing', 'word-spacing', 'fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'text-decoration', 'text-shadow', 'transform', 'clip-path', 'filter', 'opacity' ];
 
@@ -52,33 +57,19 @@ function flatten() {
   root = svg.querySelector('#window');
 
   const classname = root.getAttribute('class');
-  const name = classname.length > 1 ? classname.split(' ')[1] : 'lm';
-  const sys = classname.length ? classname[0] : 'm';
+  const name = classname ? (classname.split(' ')[2] ?? classname.split(' ')[1]) : 'l';
 
   console.info('flatten', ('screenshots' in window) ? screenshots[name] : classname);
 
+  const id = svg.getAttribute('id');
   const src_size = svg.outerHTML.length / 1e3;
 
   flatten_style();
   flatten_transform();
 
-  if (/w|f/.test(classname)) {
-    fix_list_text();
-  }
-  if (/m/.test(classname)) {
-    if (svg.getAttribute('id') === 'wide') {
-      fix_list_text();
-      fix_m_ellipse_wide();
-    }
-  }
-  if (/w/.test(classname)) {
-    fix_w_ttext();
-
-    if (svg.getAttribute('id') === 'wide') {
-      fix_w_editservice();
-    }
-  }
   if (/f/.test(classname)) {
+    fix_list_text();
+    
     if (svg.getAttribute('id') === 'channelbook' || svg.getAttribute('id') === 'wide') {
       fix_f_titlebar();
     } else if (svg.getAttribute('id') === 'piconseditor') {
@@ -86,27 +77,56 @@ function flatten() {
     }
   }
 
-  flatten_resources();
-  flatten_finalize();
+  if (FLATTEN_RENAME_DEFS)
+    flatten_resources();
+  if (FLATTEN_REMOVE_ID)
+    flatten_finalize();
 
   svg.removeAttribute('id');
 
   var f = svg.cloneNode(true);
   f.removeAttribute('transform');
-  f.setAttribute('style', 'pointer-events:none;user-select:none');
 
-  if (/f/.test(classname)) {
-    f.setAttribute('style', f.getAttribute('style') + ';text-rendering:geometricprecision');
+  if (FLATTEN_SOURCE) {
+    f.setAttribute('id', id);
+  } else {
+    f.setAttribute('style', 'pointer-events:none;user-select:none');
+
+    if (/f/.test(classname)) {
+      f.setAttribute('style', f.getAttribute('style') + ';text-rendering:geometricprecision');
+    }
   }
 
   var elements = f.querySelectorAll(':scope > *');
 
   for (const el of elements) {
-    if (el.nodeName == 'link' || el.nodeName == 'script') {
-      el.remove();
+    if (! FLATTEN_SOURCE) {
+      if (el.nodeName == 'link' || el.nodeName == 'script') {
+        el.remove();
+      }
     }
     if (/selector|controller/.test(el.id)) {
       el.remove();
+    }
+  }
+
+  if (! FLATTEN_REMOVE_ID) {
+    var elements = f.querySelectorAll('*');
+
+    for (const el of elements) {
+      const attrs = [...el.attributes];
+      attrs.forEach(attr => el.removeAttribute(attr.name));
+      attrs.forEach(attr => /^_(id|class)$/.test(attr.name) && el.setAttribute(attr.name.replace('_', ''), attr.value));
+      attrs.forEach(attr => /^_(id|class)$/.test(attr.name) || el.setAttribute(attr.name, attr.value));
+    }
+  }
+  if (FLATTEN_SOURCE) {
+    var elements = f.querySelectorAll('*');
+
+    for (const el of elements) {
+      const attrs = [...el.attributes];
+      attrs.forEach(attr => attr.name === 'style' && el.removeAttribute(attr.name));
+      attrs.forEach(attr => attr.name === 'style' && el.setAttribute(attr.name.replace('_', ''), attr.value));
     }
   }
 
@@ -261,7 +281,8 @@ function flatten_style() {
 
       for (const rule of s) {
         if (rule == 'display:none') {
-          el = el.remove();
+          if (FLATTEN_REMOVE_HIDDEN_ELEMENTS)
+            el = el.remove();
         } else if (rule == 'display:block' || rule == 'display:inline') {
           delete s[s.indexOf(rule)];
         }
@@ -381,13 +402,13 @@ function flatten_resources() {
 
   for (const el of elements) {
     if (el.nodeName == 'use') {
-      used.add(el.getAttribute('href').substr(1));
+      used.add(el.getAttribute('href').substring(1));
     } else if (el.hasAttribute('style')) {
       var s = el.getAttribute('style').split(';');
       for (const rule of s) {
         if (/url\(.+\)/.test(rule)) {
           const id = rule.match(/url\((.+)\)/);
-          used.add(id[1].substr(1));
+          used.add(id[1].substring(1));
         }
       }
     }
@@ -416,7 +437,7 @@ function flatten_resources() {
 
   for (const el of elements) {
     if (el.nodeName == 'use') {
-      let id = el.getAttribute('href').substr(1);
+      let id = el.getAttribute('href').substring(1);
       id = '#' + idmap[id];
       el.setAttribute('href', id);
     } else if (el.hasAttribute('style') && /url\(.+\)/.test(el.getAttribute('style'))) {
@@ -424,7 +445,7 @@ function flatten_resources() {
       for (const rule of s) {
         if (/url\(.+\)/.test(rule)) {
           let id = rule.match(/url\((.+)\)/);
-          id = id[1].substr(1);
+          id = id[1].substring(1);
           id = '#' + idmap[id];
           s[s.indexOf(rule)] = rule.replace(/url\((.+)\)/, 'url(' + id + ')');
         }
@@ -475,7 +496,7 @@ function flatten_finalize() {
     if (el.hasAttribute('style') && el.getAttribute('style') == 'fill:none') {
       el.remove();
     }
-    if (el.nodeName == 'text' && ! /w/.test(classname)) {
+    if (el.nodeName == 'text' && /f/.test(classname)) {
       if (el.textContent == 'New Tab') {
         el.innerHTML = el.textContent;
       } else if (el.textContent == 'Find…' && ! el.querySelector('tspan').hasAttribute('style')) {
@@ -535,7 +556,7 @@ function fix_list_text() {
 
     let m = getComputedStyle(parent).transform;
     if (m != 'none') {
-      m = m.substr(7, m.length - 8).split(', ');
+      m = m.substring(7, m.length - 1).split(', ');
       m = { e: parseFloat(m[4]), f: parseFloat(m[5]) };
     } else {
       m = { e: 0, f: 0 };
@@ -544,7 +565,7 @@ function fix_list_text() {
     for (const child of el.querySelectorAll('g[_class="list-cols"], g[_class="items"]')) {
       child.setAttribute('class', child.getAttribute('_class'));
       let cm = getComputedStyle(child).transform;
-      cm = cm.substr(7, cm.length - 8).split(', ');
+      cm = cm.substring(7, cm.length - 1).split(', ');
       cm = { e: parseFloat(cm[4]) || 0, f: parseFloat(cm[5]) || 0 };
 
       let x = 0;
@@ -556,27 +577,19 @@ function fix_list_text() {
 
         if (txt.nodeName == 'text') {
           tm = getComputedStyle(txt).transform;
-          tm = tm.substr(7, tm.length - 8).split(', ');
+          tm = tm.substring(7, tm.length - 1).split(', ');
           tm = { e: parseFloat(tm[4]) || 0, f: parseFloat(tm[5]) || 0 };
 
           if (svg.getAttribute('id') === 'wide') {
             tm.e += 1440;
           } else if (svg.getAttribute('id') == 'editor') {
-            if (/w/.test(root.getAttribute('class'))) {
-              if (child.getAttribute('class') == 'list-cols') tm.e = 1;
-              else if (parent.getAttribute('id') == 'split-end') tm.e = -4;
-              else if (tm.e == 0) tm.e = -2;
-            } else if (/f/.test(root.getAttribute('class'))) {
+            if (/f/.test(root.getAttribute('class'))) {
               if (child.getAttribute('class') == 'list-cols') tm.e = -3;
               else if (parent.getAttribute('id') == 'split-end') tm.e = -4;
               else if (tm.e == 0) tm.e = -3;
             }
           } else if (svg.getAttribute('id') == 'channelbook') {
-            if (/w/.test(root.getAttribute('class'))) {
-              if (child.getAttribute('class') == 'list-cols') tm.e = 1;
-              else if (parent.getAttribute('id') == 'split-end' && txt == txt.parentElement.lastElementChild) tm.e = -4;
-              else if (tm.e == 0) tm.e = -3;
-            } else if (/f/.test(root.getAttribute('class'))) {
+            if (/f/.test(root.getAttribute('class'))) {
               if (parent.getAttribute('id') == 'split-end' && child.getAttribute('class') == 'list-cols') tm.e = -3;
               else if (child.getAttribute('class') == 'list-cols') tm.e = -2;
               else if (parent.getAttribute('id') == 'split-end' && txt == txt.parentElement.lastElementChild) tm.e = -4;
@@ -592,22 +605,12 @@ function fix_list_text() {
           if (svg.getAttribute('id') === 'wide') {
             matrix.e -= 1440;
 
-            if (/w/.test(root.getAttribute('class'))) {
-              if (parent.getAttribute('id') == 'split-start' && child.getAttribute('class') == 'list-cols') matrix.e -= 2;
-              else if (parent.getAttribute('id') == 'split-end' && child.getAttribute('class') == 'list-cols') matrix.e += 2;
-              else if (parent.getAttribute('id') == 'split-start') matrix.e += 8;
-              else if (parent.getAttribute('id') == 'split-end') matrix.e += 12;
-            } else if (/f/.test(root.getAttribute('class'))) {
+            if (/f/.test(root.getAttribute('class'))) {
               if (parent.getAttribute('id') == 'split-start' && child.getAttribute('class') == 'list-cols') matrix.e += 6;
               else if (parent.getAttribute('id') == 'split-end' && child.getAttribute('class') == 'list-cols') matrix.e += 10;
               else if (parent.getAttribute('id') == 'split-start') matrix.e += 8;
               else if (parent.getAttribute('id') == 'split-end') matrix.e += 12;
             }
-          } else if (/w/.test(root.getAttribute('class'))) {
-            if (parent.getAttribute('id') == 'split-end' && child.getAttribute('class') == 'list-cols') matrix.e += 2;
-            else if (parent.getAttribute('id') == 'ch-end' && child.getAttribute('class') == 'list-cols') matrix.e -= 2;
-            else if (parent.getAttribute('id') == 'split-end') matrix.e += 12;
-            else if (parent.getAttribute('id') == 'ch-end') matrix.e += 6;
           } else if (/f/.test(root.getAttribute('class'))) {
             if (parent.getAttribute('id') == 'split-end' && child.getAttribute('class') == 'list-cols') matrix.e += 10;
             else if (parent.getAttribute('id') == 'ch-end' && child.getAttribute('class') == 'list-cols') matrix.e += 4;
@@ -626,101 +629,6 @@ function fix_list_text() {
     }
 
     parent.removeAttribute('id');
-  }
-
-  root.removeAttribute('class');
-}
-
-
-// 
-// fix t-txt  win
-// 
-// t-txt
-
-function fix_w_ttext() {
-
-  root.setAttribute('class', root.getAttribute('_class'));
-
-  if (svg.querySelector('text[_class="t-txt"]')) {
-    var elements = svg.querySelectorAll('text[_class="t-txt"]');
-
-    for (const txt of elements) {
-      txt.setAttribute('class', txt.getAttribute('_class'));
-
-      let fix;
-      if (svg.getAttribute('id') === 'piconseditor') {
-        fix = 502;
-      } else if (svg.getAttribute('id') === 'wide') {
-        if (txt.closest('g[_id="editservice"]')) {
-          fix = -436;
-        } else {
-          fix = 1522;
-        }
-      } else if (svg.getAttribute('id') === 'channelbook') {
-        fix = -487;
-      } else {
-        fix = 82;
-      }
-
-      let tm = getComputedStyle(txt).transform;
-      tm = tm.substr(7, tm.length - 8).split(', ');
-      tm = { e: parseFloat(tm[4]) || 0, f: parseFloat(tm[5]) || 0 };
-
-      const dpos = { dx: txt.hasAttribute('dx') ? parseFloat(txt.getAttribute('dx')) : 0, dy: txt.hasAttribute('dy') ? parseFloat(txt.getAttribute('dy')) : 0 };
-      const matrix = { e: 0, f: 0 };
-
-      matrix.e = dpos.dx + tm.e;
-      matrix.f = dpos.dy + tm.f;
-
-      txt.setAttribute('x', fix);
-      txt.setAttribute('dx', matrix.e);
-      // txt.setAttribute('dy', matrix.f);
-      txt.removeAttribute('text-anchor');
-
-      txt.removeAttribute('class');
-    }
-  }
-
-  root.removeAttribute('class');
-}
-
-
-// 
-// fix editservice  win
-// 
-// editservice-tabs, editservice-frame
-
-function fix_w_editservice() {
-
-  root.setAttribute('class', root.getAttribute('_class'));
-
-  const inner = svg.querySelector('g[_id="editservice-inner"]');
-  const tabs = svg.querySelector('g[_id="editservice-tabs"]');
-  const frame = svg.querySelector('rect[_id="editservice-frame"]');
-
-  tabs.remove();
-  inner.insertBefore(tabs, frame);
-
-  root.removeAttribute('class');
-}
-
-
-// 
-// fix ellipse wide  macx
-// 
-// split ellipse, t-ctrs-m ellipse
-
-function fix_m_ellipse_wide() {
-
-  root.setAttribute('class', root.getAttribute('_class'));
-
-  var elements = svg.querySelector('g[_id="window"]').querySelectorAll('g[_class="t-ctrs-m"] ellipse, g[_id="split"] ellipse');
-
-  for (const el of elements) {
-    let x = parseFloat(el.getAttribute('cx'));
-    x += 1440;
-    el.setAttribute('cx', x);
-    el.removeAttribute('x');
   }
 
   root.removeAttribute('class');
